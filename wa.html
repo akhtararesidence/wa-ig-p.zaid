@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect WhatsApp</title>
+
+    <script>
+        const phone = "6282294009151"; // Ganti dengan nomor WhatsApp Admin
+
+        const message = `Halo Pak Zaid [OI] 👋
+
+Saya tertarik dengan perumahan Akhtara Residence.
+
+Boleh minta informasi lengkapnya, seperti harga terbaru, lokasi, promo, dan simulasi KPR?
+
+Terima kasih.`;
+
+        window.location.replace(
+            `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+        );
+    </script>
+</head>
+<body>
+</body>
+</html>
