@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect WhatsApp</title>
+    <script>
+        /**
+         * ============================================================
+         * WA ROTATOR - Round Robin per Sales
+         * ============================================================
+         * Cara kerja:
+         * 1. Daftar sales disimpan di array `salesList`.
+         * 2. Index sales terakhir yang dipakai disimpan di localStorage
+         *    (persist di browser yang sama, misal untuk internal tracking).
+         * 3. Setiap kali halaman ini dibuka, index digeser +1 (round robin),
+         *    jadi lead terdistribusi bergantian: Zaid -> Ella -> Zaid -> Ella, dst.
+         * 4. Kalau localStorage tidak tersedia (mis. private browsing di
+         *    sebagian browser), fallback ke random pick supaya tetap jalan.
+         *
+         * Cara nambah sales baru: tinggal tambahkan object baru
+         * ke dalam array `salesList` di bawah ini.
+         * ============================================================
+         */
+
+        const salesList = [
+            { name: "Pak Zaid", phone: "6282294009151" },
+            { name: "Bu Ella",  phone: "6287741038395" }
+        ];
+
+        const STORAGE_KEY = "wa_rotator_last_index";
+
+        function getNextSalesIndex(totalSales) {
+            try {
+                const lastIndex = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+                const currentIndex = isNaN(lastIndex) ? 0 : (lastIndex + 1) % totalSales;
+                localStorage.setItem(STORAGE_KEY, currentIndex);
+                return currentIndex;
+            } catch (err) {
+                // Fallback kalau localStorage diblokir/tidak tersedia
+                return Math.floor(Math.random() * totalSales);
+            }
+        }
+
+        const selectedIndex = getNextSalesIndex(salesList.length);
+        const selectedSales = salesList[selectedIndex];
+
+        // Pesan otomatis, nama sales menyesuaikan siapa yang kepilih
+        const message = `Halo ${selectedSales.name} [OI] 👋
+Saya tertarik dengan perumahan Akhtara Residence.
+Boleh minta informasi lengkapnya, seperti harga terbaru, lokasi, promo, dan simulasi KPR?
+Terima kasih.`;
+
+        window.location.replace(
+            `https://wa.me/${selectedSales.phone}?text=${encodeURIComponent(message)}`
+        );
+    </script>
+</head>
+<body>
+</body>
+</html>
